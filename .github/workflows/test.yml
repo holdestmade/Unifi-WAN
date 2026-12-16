@@ -28,7 +28,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          # requirements-test.txt pins the minimum core, which needs 3.14.2.
+          python-version: "3.14"
       - name: Install
         run: pip install -r requirements-test.txt
       - name: Run tests
@@ -41,15 +42,12 @@ jobs:
       fail-fast: false
       matrix:
         # pytest-homeassistant-custom-component pins the core it was built
-        # against, so each row pins it: the oldest core hacs.json supports
-        # (which also covers Python 3.13) and the newest one the plugin has
-        # been released for. Move the newest row up as new cores come out.
+        # against, so each row pins it: the newest one the plugin has been
+        # released for. Move it up as new cores come out. hacs.json asks for
+        # 2026.12.2 (the release that swapped orjson for meteorjson), and
+        # until the plugin reaches that core the plain Pytest job above, which
+        # installs it, is what covers it.
         include:
-          - core: "2025.10"
-            python: "3.13"
-            phcc: "0.13.289"
-            # That core's aiodns predates pycares 5.
-            extra: '"pycares<5"'
           - core: "2026.10"
             python: "3.14"
             phcc: "0.13.375"

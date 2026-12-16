@@ -1,5 +1,5 @@
 {
   "name": "UniFi WAN",
   "render_readme": true,
-  "homeassistant": "2025.10.0"
+  "homeassistant": "2026.12.2"
 }

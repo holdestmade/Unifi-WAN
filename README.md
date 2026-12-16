@@ -405,7 +405,10 @@ and pull request.
 
 ## Install
 
-### Marketplace (Home Assistant 2026.11 and newer)
+Requires Home Assistant **2026.12.2** or newer. On an older core, stay on
+release 1.13.1, the last one that supports it.
+
+### Marketplace
 
 Home Assistant 2026.11 replaces HACS with the built-in **Marketplace**. If you
 installed UniFi WAN through HACS, the Marketplace takes it over on upgrade, and
@@ -423,15 +426,6 @@ instead: in **Settings → Marketplace**, add
 `https://github.com/holdestmade/Unifi-WAN` (category **Integration**), then
 install it from there. Custom repositories need the Marketplace to be connected
 to GitHub, and it asks you to connect the first time.
-
-### HACS (Home Assistant before 2026.11)
-
-1. In Home Assistant, open **HACS**, search for **UniFi WAN** and install it.
-2. Restart Home Assistant if prompted.
-
-If **UniFi WAN** doesn't show up in the search, add this repository as a
-custom repository in HACS first (`https://github.com/holdestmade/Unifi-WAN`,
-category **Integration**), then install it.
 
 ### Manual
 
